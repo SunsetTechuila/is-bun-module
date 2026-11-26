@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import semver from "semver";
+import { normalizeRange } from "verkit";
 
 describe("Version ranges parsing", () => {
   test("Node modules is parsebable", async () => {
@@ -25,7 +25,7 @@ function isValidRange(range: unknown): boolean {
     case "boolean":
       return true;
     case "string":
-      return Boolean(semver.validRange(range));
+      return Boolean(normalizeRange(range));
     default:
       return false;
   }
