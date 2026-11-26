@@ -1,7 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import bundledBunModules from "@assets/bun-modules.json";
-import bundledNodeModules from "@assets/implemented-node-modules.json";
+import { BUN_MODULES, IMPLEMENTED_NODE_MODULES, BUN_BUILTIN_MODULES } from "@src/modules";
 
 import {
   getBunModules,
@@ -13,11 +12,11 @@ import {
 } from "is-bun-module";
 
 describe("Module lists checking", () => {
-  const bunModulesList = Object.keys(bundledBunModules);
-  const nodeModulesList = Object.keys(bundledNodeModules);
-  const builtinModulesList = [...bunModulesList, ...nodeModulesList];
+  const bunModulesList = [...BUN_MODULES.keys()];
+  const nodeModulesList = [...IMPLEMENTED_NODE_MODULES.keys()];
+  const builtinModulesList = [...BUN_BUILTIN_MODULES.keys()];
 
-  test("getBunModules('latest') equals keys of bun-modules.json", () => {
+  test("getBunModules('latest') equals keys of bundled Bun modules", () => {
     expect(getBunModules("latest")).toEqual(expect.arrayContaining(bunModulesList));
   });
   test("getBunModules() returns only bun modules", () => {
@@ -26,7 +25,7 @@ describe("Module lists checking", () => {
     });
   });
 
-  test("getBunImplementedNodeModules('latest') equals keys of implemented-node-modules.json", () => {
+  test("getBunImplementedNodeModules('latest') equals keys of bundled Node modules", () => {
     expect(getBunImplementedNodeModules("latest")).toEqual(expect.arrayContaining(nodeModulesList));
   });
   test("getBunImplementedNodeModules() returns only node modules", () => {
@@ -38,7 +37,7 @@ describe("Module lists checking", () => {
     expect(getBunImplementedNodeModules("1.0.0")).not.toContain("http2");
   });
 
-  test("getBunBuiltinModules('latest') equals keys of implemented-node-modules.json && bun-modules.json", () => {
+  test("getBunBuiltinModules('latest') equals keys of bundled Bun and Node modules", () => {
     expect(getBunBuiltinModules("latest")).toEqual(expect.arrayContaining(builtinModulesList));
   });
   test("getBunBuiltinModules() returns only built-in modules", () => {
