@@ -2,6 +2,7 @@ name: Bundle Package
 
 env:
   PROTO_TELEMETRY: false
+  PROTO_IMMUTABLE_LOCKFILE: true
 
 on:
   workflow_dispatch:
@@ -18,7 +19,7 @@ jobs:
       - name: Setup proto
         uses: moonrepo/setup-toolchain@261c62cb5b0f580c7be7c8cd0f023a2e96756095
         with:
-          cache-version: bun-${{ hashFiles('package.json') }}
+          cache-version: bun
 
       - name: Setup Bun
         run: proto install bun

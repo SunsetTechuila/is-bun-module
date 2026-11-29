@@ -51,23 +51,6 @@
   "dependencies": {
     "verkit": "^0.5.0"
   },
-  "devEngines": {
-    "runtime": [
-      {
-        "name": "node",
-        "version": "^26"
-      },
-      {
-        "name": "bun",
-        "version": "^1.4"
-      }
-    ],
-    "packageManager": {
-      "name": "bun",
-      "version": "^1.4",
-      "onFail": "warn"
-    }
-  },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",

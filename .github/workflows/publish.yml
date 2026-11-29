@@ -2,6 +2,7 @@ name: Release Package
 
 env:
   PROTO_TELEMETRY: false
+  PROTO_IMMUTABLE_LOCKFILE: true
 
 on: workflow_dispatch
 
@@ -27,7 +28,7 @@ jobs:
         uses: moonrepo/setup-toolchain@261c62cb5b0f580c7be7c8cd0f023a2e96756095
         with:
           auto-install: true
-          cache-version: node-bun-${{ hashFiles('package.json') }}
+          cache-version: node-bun
 
       - name: Install dependencies
         run: bun ci

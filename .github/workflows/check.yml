@@ -2,6 +2,7 @@ name: Check Package
 
 env:
   PROTO_TELEMETRY: false
+  PROTO_IMMUTABLE_LOCKFILE: true
 
 on:
   workflow_call:
@@ -17,12 +18,12 @@ jobs:
     runs-on: ubuntu-26.04-arm
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Setup proto
-        uses: moonrepo/setup-toolchain@v0
+        uses: moonrepo/setup-toolchain@261c62cb5b0f580c7be7c8cd0f023a2e96756095
         with:
-          cache-version: bun-${{ hashFiles('package.json') }}
+          cache-version: bun
 
       - name: Setup Bun
         run: proto install bun
@@ -39,12 +40,12 @@ jobs:
     runs-on: ubuntu-26.04-arm
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Setup proto
-        uses: moonrepo/setup-toolchain@v0
+        uses: moonrepo/setup-toolchain@261c62cb5b0f580c7be7c8cd0f023a2e96756095
         with:
-          cache-version: bun-${{ hashFiles('package.json') }}
+          cache-version: bun
 
       - name: Setup Bun
         run: proto install bun
@@ -53,7 +54,7 @@ jobs:
         run: bun ci
 
       - name: Download package bundle
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: dist@${{ github.sha }}
           path: dist
@@ -72,12 +73,12 @@ jobs:
           - bun
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Setup proto
-        uses: moonrepo/setup-toolchain@v0
+        uses: moonrepo/setup-toolchain@261c62cb5b0f580c7be7c8cd0f023a2e96756095
         with:
-          cache-version: ${{ matrix.runtime == 'node' && 'node-bun' || 'bun' }}-${{ hashFiles('package.json') }}
+          cache-version: ${{ matrix.runtime == 'node' && 'node-bun' || 'bun' }}
 
       - name: Setup Node.js
         if: matrix.runtime == 'node'
@@ -90,7 +91,7 @@ jobs:
         run: bun ci
 
       - name: Download package bundle
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: dist@${{ github.sha }}
           path: dist

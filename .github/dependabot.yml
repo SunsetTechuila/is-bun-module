@@ -7,7 +7,7 @@ updates:
     schedule:
       interval: monthly
     cooldown:
-      default-days: 7
+      default-days: 2
     commit-message:
       prefix: "ci(github/workflows):"
     groups:
@@ -20,7 +20,7 @@ updates:
     schedule:
       interval: monthly
     cooldown:
-      default-days: 7
+      default-days: 2
     versioning-strategy: increase
     commit-message:
       prefix: "build(deps):"
