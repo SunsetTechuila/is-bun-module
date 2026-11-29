@@ -1,5 +1,8 @@
 name: Build Package
 
+env:
+  PROTO_TELEMETRY: false
+
 on:
   workflow_dispatch:
   workflow_call:
@@ -12,8 +15,13 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
+      - name: Setup proto
+        uses: moonrepo/setup-toolchain@261c62cb5b0f580c7be7c8cd0f023a2e96756095
+        with:
+          cache-version: bun-${{ hashFiles('package.json') }}
+
       - name: Setup Bun
-        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        run: proto install bun
 
       - name: Install dependencies
         run: bun ci
