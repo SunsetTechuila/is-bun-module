@@ -31,6 +31,14 @@ describe("Bun version parsing", () => {
     // @ts-expect-error Testing invalid input
     expect(() => isBunBuiltin("fs", "bar")).toThrow();
     // @ts-expect-error Testing invalid input
+    expect(() => isBunModule("external", "foo")).toThrow();
+    // @ts-expect-error Testing invalid input
+    expect(() => isBunImplementedNodeModule("external", "bar")).toThrow();
+    // @ts-expect-error Testing invalid input
+    expect(() => isBunBuiltin("external", "foo")).toThrow();
+    // @ts-expect-error Testing invalid input
+    expect(() => isBunBuiltin("external", "bar")).toThrow();
+    // @ts-expect-error Testing invalid input
     expect(() => isBunModule("bun", "1.1.1.1")).toThrow();
     // @ts-expect-error Testing invalid input
     expect(() => isBunImplementedNodeModule("fs", "1.1.1.1")).toThrow();

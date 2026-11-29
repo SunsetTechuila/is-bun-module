@@ -91,9 +91,9 @@ export function getBunBuiltinModules(bunVersion?: BunVersion): string[] {
 
 function checkModule(moduleName: unknown, modules: Modules, bunVersion?: BunVersion): boolean {
   if (typeof moduleName !== "string") throw new TypeError("Module name must be a string");
-  if (!Object.hasOwn(modules, moduleName)) return false;
-
   const normalizedBunVersion = normalizeBunVersion(bunVersion);
+
+  if (!Object.hasOwn(modules, moduleName)) return false;
   return satisfiesVersionRange(normalizedBunVersion, modules[moduleName]!);
 }
 
