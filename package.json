@@ -57,11 +57,11 @@
     "@semantic-release/exec": "^7.1.0",
     "@types/bun": "^1.4.5",
     "husky": "^9.1.7",
-    "oxfmt": "^0.79.0",
-    "oxlint": "^1.94.0",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
     "semantic-release": "^26.0.1",
     "tsdown": "^0.23.7",
-    "tsrs": "^7.1.0-beta.tsrs4",
-    "vitest": "^5.1.0"
+    "tsrs": "^7.1.0-beta.tsrs5",
+    "vitest": "^5.1.2"
   }
 }
