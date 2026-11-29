@@ -1,4 +1,4 @@
-name: Build Package
+name: Bundle Package
 
 env:
   PROTO_TELEMETRY: false
@@ -8,8 +8,8 @@ on:
   workflow_call:
 
 jobs:
-  build:
-    name: Build
+  bundle:
+    name: Bundle
     runs-on: ubuntu-26.04-arm
     steps:
       - name: Checkout repo
@@ -26,10 +26,10 @@ jobs:
       - name: Install dependencies
         run: bun ci
 
-      - name: Run build script
-        run: bun run build
+      - name: Run bundle script
+        run: bun bundle
 
-      - name: Upload package build
+      - name: Upload package bundle
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: dist@${{ github.sha }}

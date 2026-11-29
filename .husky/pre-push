@@ -1,6 +1,6 @@
 run_checks() {
   bun --bun commitlint $1
-  bun run check-all
+  bun check-all
 }
 
 if git rev-parse --abbrev-ref --symbolic-full-name '@{u}' &>/dev/null; then

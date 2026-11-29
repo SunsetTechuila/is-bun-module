@@ -33,16 +33,16 @@
     "bun"
   ],
   "scripts": {
-    "build": "bun --bun tsdown",
+    "bundle": "bun --bun tsdown",
     "check-all": "bun --parallel 'test:node' 'test:bun' 'lint' 'format:check'",
-    "precheck-all": "bun run build",
+    "precheck-all": "bun bundle",
     "test:bun": "bun --bun vitest run",
     "test:node": "vitest run",
     "format": "bun --bun oxfmt",
     "format:check": "bun --bun oxfmt --check",
     "lint": "bun --bun oxlint",
     "get-bun-blogs": "bun scripts/getBunBlogs.ts",
-    "publish": "semantic-release",
+    "release": "semantic-release",
     "prepare": "bun --bun husky"
   },
   "engines": {
