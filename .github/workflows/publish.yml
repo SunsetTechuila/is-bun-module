@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Setup Node.js and Bun
-        uses: moonrepo/setup-toolchain@261c62cb5b0f580c7be7c8cd0f023a2e96756095
+        uses: moonrepo/setup-toolchain@c4aa12fe097d6e6170213db1e7dbe63ab1e23955
         with:
           auto-install: true
           cache-version: node-bun
